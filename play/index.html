@@ -1,54 +1,218 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
+  <!-- flutter build web --base-href /picodash-pages/play/ の値に置き換わる -->
   <base href="/picodash-pages/play/">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="タップでジャンプ、最大3段ジャンプで障害物をよけるランゲーム。毎日変わるコースをブラウザですぐ遊べます。">
+  <title>ピコダッシュ Web版 — ブラウザですぐ遊べる横スクロールのランゲーム</title>
+  <meta name="description" content="タップでジャンプ、最大3段ジャンプで障害物をよけるランゲーム。毎日変わるコースをブラウザですぐ遊べます。インストールも登録も要りません。">
+  <link rel="canonical" href="https://naname0109.github.io/picodash-pages/play/">
   <meta property="og:title" content="ピコダッシュ Web版 — 今日のコースを走ろう">
   <meta property="og:description" content="タップでジャンプするだけ。毎日変わるコースで何点とれる？">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://naname0109.github.io/picodash-pages/play/">
   <meta property="og:image" content="https://naname0109.github.io/picodash-pages/play/ogp.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="ピコダッシュ">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0B0E20">
+
+  <!-- iPhone の Safari に出るアプリの帯（ct で帯からの数を分ける。pt が決まったら &pt=数字 を足す） -->
+  <meta name="apple-itunes-app" content="app-id=6779938168, affiliate-data=ct=web_banner">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="ピコダッシュ">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>ピコダッシュ Web版 — 毎日変わるコースのランゲーム</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- 検索エンジン向けの構造化データ。書くのはゲームにある物だけ・価格の話は書かない -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://naname0109.github.io/picodash-pages/#website",
+        "name": "ピコダッシュ",
+        "alternateName": ["PicoDash", "ピコダッシュ Web版"],
+        "url": "https://naname0109.github.io/picodash-pages/",
+        "inLanguage": "ja"
+      },
+      {
+        "@type": ["VideoGame", "WebApplication"],
+        "@id": "https://naname0109.github.io/picodash-pages/play/#game",
+        "name": "ピコダッシュ Web版",
+        "alternateName": "PicoDash",
+        "description": "タップでジャンプ、最大3段ジャンプで障害物をよけるランゲーム。毎日変わるコースをブラウザですぐ遊べます。",
+        "url": "https://naname0109.github.io/picodash-pages/play/",
+        "image": "https://naname0109.github.io/picodash-pages/play/ogp.png",
+        "genre": ["ランゲーム", "横スクロールアクション"],
+        "gamePlatform": ["Web ブラウザ", "iOS"],
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web, iOS",
+        "playMode": "SinglePlayer",
+        "inLanguage": ["ja", "en"],
+        "installUrl": "https://apps.apple.com/jp/app/id6779938168",
+        "sameAs": ["https://apps.apple.com/jp/app/id6779938168"]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://naname0109.github.io/picodash-pages/play/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "インストールや登録は要りますか？",
+            "acceptedAnswer": {"@type": "Answer", "text": "要りません。このページを開くとそのままブラウザで遊べます。"}
+          },
+          {
+            "@type": "Question",
+            "name": "スマホでも遊べますか？",
+            "acceptedAnswer": {"@type": "Answer", "text": "遊べます。縦持ちで、画面をタップするだけです。パソコンのブラウザでも遊べます。"}
+          },
+          {
+            "@type": "Question",
+            "name": "コースは毎日変わりますか？",
+            "acceptedAnswer": {"@type": "Answer", "text": "「今日のチャレンジ」のコースは日付で決まり、その日は全員が同じコースを走ります。何度やり直しても同じコースです。"}
+          },
+          {
+            "@type": "Question",
+            "name": "Web版とアプリ版の違いは何ですか？",
+            "acceptedAnswer": {"@type": "Answer", "text": "Web版は「今日のチャレンジ」と「ノーマル」を走る体験版です。きせかえやガチャは iPhone・iPad のアプリ版にあります。"}
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    html,body{margin:0;background:#0B0E20}
+    #seo-content{position:fixed;inset:0;z-index:1;overflow:auto;background:#0B0E20;color:#F4F5FA;font:16px/1.85 "Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+    #seo-content .in{max-width:720px;margin:0 auto;padding:64px 20px 56px}
+    #seo-content h1{font-size:25px;line-height:1.4;margin:8px 0 12px}
+    #seo-content h2{font-size:19px;color:#2BD0B6;margin:36px 0 8px}
+    #seo-content h3{font-size:16px;margin:16px 0 2px}
+    #seo-content p{margin:10px 0}
+    #seo-content a{color:#FFD24D}
+    #boot-bar{position:fixed;left:0;right:0;top:0;z-index:2;background:#FF2E97;color:#fff;font:700 14px/1 "Hiragino Sans",system-ui,sans-serif;padding:14px 20px;text-align:center;letter-spacing:.08em}
+    #boot-bar b{animation:pdot 1.2s infinite}#boot-bar b+b{animation-delay:.2s}#boot-bar b+b+b{animation-delay:.4s}
+    @keyframes pdot{0%,100%{opacity:.25}40%{opacity:1}}
+    @media (prefers-reduced-motion:reduce){#boot-bar b{animation:none}}
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
+  <!-- 待つ間の表示と、検索エンジンが読む紹介の文（2026-12-05）。隠さずふつうの大きさで置き、
+       Flutter が最初の画面を描いたら pdHideBoot が外す。 -->
+  <div id="boot-bar"><span id="boot-txt">ゲームを読み込んでいます</span><b>.</b><b>.</b><b>.</b></div>
+  <div id="seo-content">
+    <div class="in">
+      <h1>ピコダッシュ Web版 — ブラウザですぐ遊べる横スクロールのランゲーム</h1>
+      <p>ピコダッシュは、タップでジャンプして障害物をよけながら走り続けるランゲームです。このページを開くと、インストールも登録もなしにブラウザでそのまま遊べます。iPhone・iPad のアプリ版は <a href="https://apps.apple.com/jp/app/id6779938168?ct=web_text&amp;mt=8">App Store</a> にあります。</p>
 
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+      <h2>遊び方</h2>
+      <ol>
+        <li><strong>タップでジャンプ</strong> — 操作は画面をタップするだけ。片手で遊べます</li>
+        <li><strong>空中でもう 2 回</strong> — ジャンプは最大 3 段。高い障害物や穴は空中で重ねて越えます</li>
+        <li><strong>コインを集めて点をのばす</strong> — 走った距離とコインが点になります</li>
+      </ol>
+
+      <h2>Web版で遊べるモード</h2>
+      <ul>
+        <li><strong>今日のチャレンジ</strong> — 毎日変わるコース。その日は全員が同じコースなので、点の差がそのまま腕の差になります。点は「今日のブラウザ ランキング」に載せられます</li>
+        <li><strong>ノーマル</strong> — 走るたびにコースが変わるモード</li>
+      </ul>
+
+      <h2>よくある質問</h2>
+      <h3>インストールや登録は要りますか？</h3>
+      <p>要りません。このページを開くとそのままブラウザで遊べます。</p>
+      <h3>スマホでも遊べますか？</h3>
+      <p>遊べます。縦持ちで、画面をタップするだけです。パソコンのブラウザでも遊べます。</p>
+      <h3>コースは毎日変わりますか？</h3>
+      <p>「今日のチャレンジ」のコースは日付で決まり、その日は全員が同じコースを走ります。何度やり直しても同じコースです。</p>
+      <h3>Web版とアプリ版の違いは何ですか？</h3>
+      <p>Web版は「今日のチャレンジ」と「ノーマル」を走る体験版です。きせかえやガチャは iPhone・iPad のアプリ版にあります。</p>
+
+      <h2>もっと知る</h2>
+      <ul>
+        <li><a href="browser-run-game/">ブラウザで遊べるランゲーム「ピコダッシュ」の紹介</a></li>
+        <li><a href="side-scroll-action/">すぐ遊べる横スクロールアクション — 5 つのゾーンと仕掛け</a></li>
+        <li><a href="how-to-play/">遊び方とコツ — 3 段ジャンプの使い方</a></li>
+      </ul>
+
+      <div lang="en">
+        <h2>PicoDash Web — a one-tap endless runner in your browser</h2>
+        <p>Tap to jump, with up to three jumps in the air, and dodge obstacles as you run. The daily challenge gives every player the same course for the day. No install or sign-up is needed to play in the browser. The iPhone and iPad version is on the <a href="https://apps.apple.com/app/id6779938168?ct=web_text&amp;mt=8">App Store</a>.</p>
+      </div>
+      <p><a href="https://naname0109.github.io/picodash-pages/privacy.html">プライバシーポリシー / Privacy Policy</a>（このページは Google アナリティクスで開いた数などを数えます / This page uses Google Analytics.）</p>
+    </div>
+  </div>
+  <noscript>
+    <p style="position:fixed;left:0;right:0;bottom:0;z-index:3;background:#FF2E97;color:#fff;margin:0;padding:12px 20px;font-family:sans-serif">遊ぶには JavaScript を有効にしてください。</p>
+    <style>#boot-bar{display:none!important}</style>
+  </noscript>
+  <script>
+    if (!/^ja\b/i.test(navigator.language || '')) { document.getElementById('boot-txt').textContent = 'Loading the game'; }
+    // Flutter が最初の画面を描いたら、待つ間の表示と紹介の文を外す
+    function pdHideBoot() {
+      ['seo-content', 'boot-bar'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+    }
+    window.addEventListener('flutter-first-frame', pdHideBoot);
+    // 念のため: 合図が来なくても 40 秒で外す（紹介の文がゲームの上に残り続けない）
+    setTimeout(pdHideBoot, 40000);
+    // 開いた数の計測（Google アナリティクス・2026-12-05 ユーザーの答え pico-webseo ②B）。
+    // ID は lib/firebase_options.dart の web.measurementId。空にすると何も読み込まず、何も送らない。
+    // 送るのは 3 つの数だけ: 開いた（web_open）・ゲームが出た（web_ready）・ストアへ押した（store_click）。
+    // 名前・点・ランキングの ID は送らない。広告の機能（Google シグナル・広告のカスタマイズ）は切る。
+    // プライバシーポリシーの「ブラウザ版の利用状況の計測」と合わせて変えること。
+    var PD_GA_ID = 'G-VB6MYRQ1VE';
+    if (PD_GA_ID) {
+      var from = (new URLSearchParams(location.search).get('from') || 'direct').replace(/[^a-z0-9]/g, '').slice(0, 8) || 'direct';
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + PD_GA_ID;
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('set', { allow_google_signals: false, allow_ad_personalization_signals: false });
+      gtag('config', PD_GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+      gtag('event', 'web_open', { entry_from: from });
+      window.addEventListener('flutter-first-frame', function () { gtag('event', 'web_ready', { entry_from: from }); });
+
+      // ストアへ押した数。URL の ct（web_home_x など）だけを送る。
+      var pdStoreCt = function (url) {
+        try {
+          var u = new URL(String(url), location.href);
+          if (u.hostname !== 'apps.apple.com') return null;
+          return (u.searchParams.get('ct') || 'none').replace(/[^a-z0-9_]/g, '').slice(0, 32) || 'none';
+        } catch (e) { return null; }
+      };
+      var pdSendStore = function (url) {
+        var ct = pdStoreCt(url);
+        if (ct) gtag('event', 'store_click', { store_ct: ct, entry_from: from, transport_type: 'beacon' });
+      };
+      // ゲームの中のボタン（url_launcher は window.open で開く）
+      var pdOpen = window.open;
+      window.open = function (url) {
+        pdSendStore(url);
+        return pdOpen.apply(window, arguments);
+      };
+      // 紹介の文の中のリンク（a タグ）
+      document.addEventListener('click', function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+        if (a) pdSendStore(a.href);
+      }, true);
+    }
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

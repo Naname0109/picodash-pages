@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <!-- flutter build web --base-href /picodash-pages/play/ の値に置き換わる -->
+  <!-- --base-href /picodash-pages/play/ の値に置き換わる。公開用は tool/build_web.sh で作る（フォントを軽い物に替える） -->
   <base href="/picodash-pages/play/">
 
   <meta charset="UTF-8">
@@ -94,13 +94,15 @@
   <style>
     html,body{margin:0;background:#0B0E20}
     #seo-content{position:fixed;inset:0;z-index:1;overflow:auto;background:#0B0E20;color:#F4F5FA;font:16px/1.85 "Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif;-webkit-text-size-adjust:100%}
-    #seo-content .in{max-width:720px;margin:0 auto;padding:64px 20px 56px}
+    #seo-content .in{max-width:720px;margin:0 auto;padding:88px 20px 56px}
     #seo-content h1{font-size:25px;line-height:1.4;margin:8px 0 12px}
     #seo-content h2{font-size:19px;color:#2BD0B6;margin:36px 0 8px}
     #seo-content h3{font-size:16px;margin:16px 0 2px}
     #seo-content p{margin:10px 0}
     #seo-content a{color:#FFD24D}
-    #boot-bar{position:fixed;left:0;right:0;top:0;z-index:2;background:#FF2E97;color:#fff;font:700 14px/1 "Hiragino Sans",system-ui,sans-serif;padding:14px 20px;text-align:center;letter-spacing:.08em}
+    #boot-bar{position:fixed;left:0;right:0;top:0;z-index:2;background:#FF2E97;color:#fff;font:700 14px/1.5 "Hiragino Sans",system-ui,sans-serif;padding:11px 16px;text-align:center;letter-spacing:.04em;white-space:pre-line}
+    #boot-retry{display:none;margin-left:14px;padding:9px 18px;border:0;border-radius:8px;background:#fff;color:#0B0E20;font:inherit;cursor:pointer}
+    #boot-bar.failed b{display:none}#boot-bar.failed #boot-retry{display:inline-block}
     #boot-bar b{animation:pdot 1.2s infinite}#boot-bar b+b{animation-delay:.2s}#boot-bar b+b+b{animation-delay:.4s}
     @keyframes pdot{0%,100%{opacity:.25}40%{opacity:1}}
     @media (prefers-reduced-motion:reduce){#boot-bar b{animation:none}}
@@ -108,8 +110,8 @@
 </head>
 <body>
   <!-- 待つ間の表示と、検索エンジンが読む紹介の文（2026-12-05）。隠さずふつうの大きさで置き、
-       Flutter が最初の画面を描いたら pdHideBoot が外す。 -->
-  <div id="boot-bar"><span id="boot-txt">ゲームを読み込んでいます</span><b>.</b><b>.</b><b>.</b></div>
+       Flutter が最初の画面を描いたら（flutter-first-frame）外す。 -->
+  <div id="boot-bar"><span id="boot-txt">ゲームを読み込んでいます</span><b>.</b><b>.</b><b>.</b><button id="boot-retry" type="button"></button></div>
   <div id="seo-content">
     <div class="in">
       <h1>ピコダッシュ Web版 — ブラウザですぐ遊べる横スクロールのランゲーム</h1>
@@ -157,17 +159,37 @@
     <style>#boot-bar{display:none!important}</style>
   </noscript>
   <script>
-    if (!/^ja\b/i.test(navigator.language || '')) { document.getElementById('boot-txt').textContent = 'Loading the game'; }
-    // Flutter が最初の画面を描いたら、待つ間の表示と紹介の文を外す
-    function pdHideBoot() {
+    var PD_JA = /^ja\b/i.test(navigator.language || '');
+    var pdReady = false, pdFailed = false;
+    function pdBootText(ja, en) { document.getElementById('boot-txt').textContent = PD_JA ? ja : en; }
+    pdBootText('ゲームを読み込んでいます', 'Loading the game');
+    // 待つ間の表示と紹介の文を外すのは、Flutter が最初の画面を描いた時だけ。
+    // 時間で外すと、遅い回線では何も無い暗い画面が残る（2026-12-18 に 1.6Mbps で約 9 秒を測定）。
+    window.addEventListener('flutter-first-frame', function () {
+      pdReady = true;
       ['seo-content', 'boot-bar'].forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el) el.style.display = 'none';
+        document.getElementById(id).style.display = 'none';
       });
+    });
+    setTimeout(function () {
+      if (!pdReady && !pdFailed) pdBootText('時間がかかっています。\nWi-Fi で開くと早くなります', 'This is taking a while.\nWi-Fi will be faster');
+    }, 40000);
+    // 読み込みに失敗したら、文を変えて読み直すボタンを出す（あとから動き出せば上の合図で外れる）。
+    function pdBootFail() {
+      if (pdReady || pdFailed) return;
+      pdFailed = true;
+      pdBootText('読み込めませんでした', 'Could not load the game');
+      document.getElementById('boot-bar').className = 'failed';
+      var btn = document.getElementById('boot-retry');
+      btn.textContent = PD_JA ? '読み直す' : 'Reload';
+      btn.onclick = function () { location.reload(); };
     }
-    window.addEventListener('flutter-first-frame', pdHideBoot);
-    // 念のため: 合図が来なくても 40 秒で外す（紹介の文がゲームの上に残り続けない）
-    setTimeout(pdHideBoot, 40000);
+    // このページのスクリプトと描画エンジン（gstatic の canvaskit）だけを見る。計測（GA）が止められても失敗にしない。
+    window.addEventListener('error', function (ev) {
+      var src = ev.target && ev.target.tagName === 'SCRIPT' ? ev.target.src : ev.filename;
+      if (src && src.indexOf('googletagmanager') < 0 && /flutter|main\.dart|canvaskit/.test(src)) pdBootFail();
+    }, true);
+    window.addEventListener('unhandledrejection', pdBootFail);
     // 開いた数の計測（Google アナリティクス・2026-12-05 ユーザーの答え pico-webseo ②B）。
     // ID は lib/firebase_options.dart の web.measurementId。空にすると何も読み込まず、何も送らない。
     // 送るのは 3 つの数だけ: 開いた（web_open）・ゲームが出た（web_ready）・ストアへ押した（store_click）。

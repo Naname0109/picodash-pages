@@ -11,7 +11,7 @@
   <meta name="description" content="タップでジャンプ、最大3段ジャンプで障害物をよけるランゲーム。毎日変わるコースをブラウザですぐ遊べます。インストールも登録も要りません。">
   <link rel="canonical" href="https://naname0109.github.io/picodash-pages/play/">
   <meta property="og:title" content="ピコダッシュ Web版 — どこまで走れる？">
-  <meta property="og:description" content="タップでジャンプするだけ。ブラウザですぐ遊べて、点を総合ランキングに載せられます。">
+  <meta property="og:description" content="タップでジャンプするだけ。ブラウザですぐ遊べて、点が総合ランキングに載ります。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://naname0109.github.io/picodash-pages/play/">
   <meta property="og:image" content="https://naname0109.github.io/picodash-pages/play/ogp.png">
@@ -91,7 +91,9 @@
   <style>
     html,body{margin:0;background:#0B0E20}
     #seo-content{position:fixed;inset:0;z-index:1;overflow:auto;background:#0B0E20;color:#F4F5FA;font:16px/1.85 "Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif;-webkit-text-size-adjust:100%}
-    #seo-content .in{max-width:720px;margin:0 auto;padding:88px 20px 56px}
+    #seo-content .in{max-width:720px;margin:0 auto;padding:34vh 20px 56px}
+    #boot-name,#boot-about{text-align:center}
+    #boot-more{width:max-content;margin:20px auto 0;padding:10px;font-size:14px;color:#B9BED6;cursor:pointer}
     #seo-content h1{font-size:25px;line-height:1.4;margin:8px 0 12px}
     #seo-content h2{font-size:19px;color:#2BD0B6;margin:36px 0 8px}
     #seo-content h3{font-size:16px;margin:16px 0 2px}
@@ -111,7 +113,12 @@
   <div id="boot-bar"><span id="boot-txt">ゲームを読み込んでいます</span><b>.</b><b>.</b><b>.</b><button id="boot-retry" type="button"></button></div>
   <div id="seo-content">
     <div class="in">
-      <h1>ピコダッシュ Web版 — ブラウザですぐ遊べる横スクロールのランゲーム</h1>
+      <h1 id="boot-name">ピコダッシュ</h1>
+      <!-- 起動中に見せる説明はこの 2 行だけ（2026-12-21 ユーザー）。文は today/index.html の og:description と同じ。
+           検索向けの詳しい文は、閉じたままの details に置く。 -->
+      <p id="boot-about">タップでジャンプするだけ。<br>ブラウザですぐ遊べるランゲーム。</p>
+      <details>
+      <summary id="boot-more">もっと知る</summary>
       <p>ピコダッシュは、タップでジャンプして障害物をよけながら走り続けるランゲームです。このページを開くと、インストールも登録もなしにブラウザでそのまま遊べます。iPhone・iPad のアプリ版は <a href="https://apps.apple.com/jp/app/id6779938168?ct=web_text&amp;mt=8">App Store</a> にあります。</p>
 
       <h2>遊び方</h2>
@@ -124,7 +131,7 @@
       <h2>Web版で遊べるモード</h2>
       <ul>
         <li><strong>今日のチャレンジ</strong> — 毎日変わるコース。その日は全員が同じコースなので、点の差がそのまま腕の差になります</li>
-        <li><strong>ノーマル</strong> — 走るたびにコースが変わるモード。点は総合ランキングに載せられます</li>
+        <li><strong>ノーマル</strong> — 走るたびにコースが変わるモード。点は総合ランキングに載ります</li>
       </ul>
 
       <h2>よくある質問</h2>
@@ -149,6 +156,7 @@
         <p>Tap to jump, with up to three jumps in the air, and dodge obstacles as you run. The daily challenge gives every player the same course for the day. No install or sign-up is needed to play in the browser. The iPhone and iPad version is on the <a href="https://apps.apple.com/app/id6779938168?ct=web_text&amp;mt=8">App Store</a>.</p>
       </div>
       <p><a href="https://naname0109.github.io/picodash-pages/privacy.html">プライバシーポリシー / Privacy Policy</a>（このページは Google アナリティクスで開いた数などを数えます / This page uses Google Analytics.）</p>
+      </details>
     </div>
   </div>
   <noscript>
@@ -160,6 +168,11 @@
     var pdReady = false, pdFailed = false;
     function pdBootText(ja, en) { document.getElementById('boot-txt').textContent = PD_JA ? ja : en; }
     pdBootText('ゲームを読み込んでいます', 'Loading the game');
+    if (!PD_JA) {
+      document.getElementById('boot-name').textContent = 'PicoDash Web';
+      document.getElementById('boot-about').textContent = 'A one-tap endless runner in your browser';
+      document.getElementById('boot-more').textContent = 'More';
+    }
     // 待つ間の表示と紹介の文を外すのは、Flutter が最初の画面を描いた時だけ。
     // 時間で外すと、遅い回線では何も無い暗い画面が残る（2026-12-18 に 1.6Mbps で約 9 秒を測定）。
     window.addEventListener('flutter-first-frame', function () {

@@ -90,7 +90,7 @@
 
   <style>
     html,body{margin:0;background:#0B0E20}
-    #seo-content{position:fixed;inset:0;z-index:1;overflow:auto;background:#0B0E20;color:#F4F5FA;font:16px/1.85 "Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+    #seo-content{position:fixed;inset:0;z-index:1;overflow:hidden auto;background:#0B0E20;color:#F4F5FA;font:16px/1.85 "Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif;-webkit-text-size-adjust:100%}
     #seo-content .in{max-width:720px;margin:0 auto;padding:34vh 20px 56px}
     #boot-name,#boot-about{text-align:center}
     #boot-more{width:max-content;margin:20px auto 0;padding:10px;font-size:14px;color:#B9BED6;cursor:pointer}
@@ -104,7 +104,13 @@
     #boot-bar.failed b{display:none}#boot-bar.failed #boot-retry{display:inline-block}
     #boot-bar b{animation:pdot 1.2s infinite}#boot-bar b+b{animation-delay:.2s}#boot-bar b+b+b{animation-delay:.4s}
     @keyframes pdot{0%,100%{opacity:.25}40%{opacity:1}}
-    @media (prefers-reduced-motion:reduce){#boot-bar b{animation:none}}
+    /* 歩くピコ。動かすのは transform だけ（ゲームの読み込みで重い間も止まりにくい） */
+    #boot-walk{position:relative;height:78px;margin:28px calc(50% - 50vw) 0;overflow:hidden;border-bottom:3px solid #2BD0B6}
+    #boot-walk i{--lane:max(100vw + 64px,800px);position:absolute;left:-64px;bottom:-1px;width:64px;height:76px;overflow:hidden;animation:pwalk 13s linear infinite;animation-delay:calc(var(--i) * -1.625s)}
+    #boot-walk s{display:block;width:384px;height:76px;background:url(boot/walkers.png) 0 calc(var(--i) * -76px)/384px 608px;animation:pstep .7s steps(6) infinite}
+    @keyframes pwalk{to{transform:translateX(var(--lane))}}
+    @keyframes pstep{to{transform:translateX(-384px)}}
+    @media (prefers-reduced-motion:reduce){#boot-bar b,#boot-walk s{animation:none}#boot-walk i{animation-play-state:paused}}
   </style>
 </head>
 <body>
@@ -117,6 +123,9 @@
       <!-- 起動中に見せる説明はこの 2 行だけ（2026-12-21 ユーザー）。文は today/index.html の og:description と同じ。
            検索向けの詳しい文は、閉じたままの details に置く。 -->
       <p id="boot-about">タップでジャンプするだけ。<br>ブラウザですぐ遊べるランゲーム。</p>
+      <!-- 待つ間に、着せかえの違うピコが歩いて通る（2026-12-21 ユーザー）。絵はアプリの着せかえを描いた物で、
+           test/web/web_boot_walk_test.dart が書き出す。 -->
+      <div id="boot-walk" aria-hidden="true"><i style="--i:0"><s></s></i><i style="--i:1"><s></s></i><i style="--i:2"><s></s></i><i style="--i:3"><s></s></i><i style="--i:4"><s></s></i><i style="--i:5"><s></s></i><i style="--i:6"><s></s></i><i style="--i:7"><s></s></i></div>
       <details>
       <summary id="boot-more">もっと知る</summary>
       <p>ピコダッシュは、タップでジャンプして障害物をよけながら走り続けるランゲームです。このページを開くと、インストールも登録もなしにブラウザでそのまま遊べます。iPhone・iPad のアプリ版は <a href="https://apps.apple.com/jp/app/id6779938168?ct=web_text&amp;mt=8">App Store</a> にあります。</p>
